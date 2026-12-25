@@ -8,6 +8,8 @@ When running locally, `node server.js` writes each accepted project request to a
 
 On Vercel, `api/enquiries.js` sends accepted project enquiries using Gmail SMTP. It works without buying a domain. Gmail credentials and the recipient are read only on the server; do not put them in website JavaScript or commit them to the repository.
 
+`vercel.json` disables framework auto-detection and serves the project root as static files, while `/api/enquiries.js` remains a Vercel function.
+
 ### Deploy on Vercel
 
 1. Import the project into Vercel and deploy it from your Git repository.

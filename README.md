@@ -4,9 +4,21 @@ Run `node server.js` with a recent Node.js release and open [localhost:3000](htt
 
 ## Enquiries
 
-The server writes each accepted project request to a JSON file in `enquiries/`. The confirmation code matches the filename. There is no automatic email or WhatsApp delivery. Only contact preferences are collected.
+When running locally, `node server.js` writes each accepted project request to a JSON file in `enquiries/`. It does not send email.
 
-For deployment, use a Node host with persistent storage and HTTPS. Set `ENQUIRY_DIR` to a private, persistent directory and `HOST` and `PORT` to the host's required values. Serve the public files through the server's allowlist. Keep enquiry files out of shared folders, public static roots and repository commits.
+On Vercel, `api/enquiries.js` sends accepted project enquiries using Gmail SMTP. It works without buying a domain. Gmail credentials and the recipient are read only on the server; do not put them in website JavaScript or commit them to the repository.
+
+### Deploy on Vercel
+
+1. Import the project into Vercel and deploy it from your Git repository.
+2. Turn on 2-Step Verification for the Gmail account you will send from, then create a Google App Password. Use the App Password, not your normal Gmail password. See [Google's App Password instructions](https://support.google.com/mail/answer/185833).
+3. In the Vercel project's **Settings → Environment Variables**, add:
+   - `GMAIL_USER`: the Gmail account used to send the notifications (for example, `kumarkunal7458@gmail.com`).
+   - `GMAIL_APP_PASSWORD`: the Google App Password (keep this secret).
+   - `ENQUIRY_TO_EMAIL`: `kumarkunal7458@gmail.com` (the inbox that receives enquiries).
+4. Select the environments you deploy to and redeploy after saving the variables.
+
+The enquiry form reports success only after Gmail accepts the email request. Check the Vercel function logs if a message does not arrive. Submitted contact and project details are sent through Gmail to the configured recipient; keep passwords, bank details and tax IDs out of enquiry messages.
 
 ## Assets
 

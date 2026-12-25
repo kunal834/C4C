@@ -2,6 +2,7 @@ const http = require('node:http');
 const {readFile, mkdir, writeFile} = require('node:fs/promises');
 const {randomUUID} = require('node:crypto');
 const path = require('node:path');
+const {valid} = require('./lib/enquiries');
 
 // Serve only public site files. Enquiries stay outside the URL space.
 const publicFiles = new Map([
@@ -23,24 +24,6 @@ const publicFiles = new Map([
   ['/dm-sans-latin-standard-normal.woff2', ['dm-sans-latin-standard-normal.woff2', 'font/woff2']],
   ['/dm-sans-LICENSE.txt', ['dm-sans-LICENSE.txt', 'text/plain; charset=utf-8']],
 ]);
-
-function valid(data) {
-  const {client, contact, service, accounting, interiors, research, consent} = data || {};
-  const filled = s => typeof s === 'string' && s.trim().length > 0;
-  const list = a => Array.isArray(a) && a.length && a.every(filled);
-  return consent === true && ['Company','Individual'].includes(client)
-    && contact && [contact.name,contact.city,contact.phone,contact.email].every(filled)
-    && /^\S+@\S+\.\S{2,}$/.test(contact.email)
-    && /^\+\d+ [\d ()-]+$/.test(contact.phone) && contact.phone.split(' ').slice(1).join('').replace(/\D/g,'').length >= 7
-    && ['Email','Phone call','WhatsApp'].includes(contact.preferredContact)
-    && (client === 'Individual' || filled(contact.company))
-    && list(service) && service.every(key => {
-      if (key === 'research') return filled(research);
-      if (key === 'accounting') return list(accounting?.services) && (client === 'Individual' || filled(accounting.businessType));
-      if (key === 'interiors') return filled(interiors?.propertyType) && list(interiors.scope) && filled(interiors.budget);
-      return false;
-    });
-}
 
 function createServer(directory) {
   return http.createServer(async (req,res) => {

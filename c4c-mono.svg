@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 56" width="360" height="112" role="img" aria-label="C4C">
+  <path fill="#161715" d="M20 2H56L46 17H29.1923L22 28L29.1923 39H56L46 54H20L3 28Z"/>
+  <g fill="#161715" transform="translate(2 0) skewX(-4) translate(2.79 0) scale(.955 1)">
+    <path id="letter" d="M101.9 20.2H91.5c-1.7-3-4.5-4.5-8.2-4.5-6.7 0-11 5-11 12.3s4.3 12.3 11 12.3q6 0 8.5-5.2h10.5c-2.4 9-9.1 14.3-19.2 14.3C70.4 49.4 62 40.3 62 28S70.5 6.6 83.2 6.6c9.6 0 16.8 5.1 18.7 13.6Z"/>
+    <path transform="translate(2.2 0)" d="M103 32.3 119.5 7.5H130l-15.3 23.7H125V21l9-13.5v23.7h4.3v8.4H134v8.9h-9v-8.9h-22Z"/>
+    <use href="#letter" x="81.35"/>
+  </g>
+</svg>

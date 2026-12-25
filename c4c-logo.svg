@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 56" width="360" height="112" role="img" aria-label="C4C">
+  <defs>
+    <linearGradient id="fold" x2="0" y2="1">
+      <stop stop-color="#ff8844"/><stop offset="1" stop-color="#ff5314"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" x2="0.4" y2="1">
+      <stop stop-color="#ff6925"/><stop offset=".52" stop-color="#fe4c08"/><stop offset="1" stop-color="#bb2700"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fold)" d="M20 2H56L46 17H10.1923Z"/>
+  <path fill="url(#edge)" d="M20 2H39L22 28l17 26H20L3 28Z"/>
+  <path fill="#ff6824" d="M10.1923 39H56L46 54H20Z"/>
+  <path fill="#fe4c08" d="M10.1923 39H29.1923L39 54H20Z"/>
+  <g fill="#161715" transform="translate(2 0) skewX(-4) translate(2.79 0) scale(.955 1)">
+    <path id="letter" d="M101.9 20.2H91.5c-1.7-3-4.5-4.5-8.2-4.5-6.7 0-11 5-11 12.3s4.3 12.3 11 12.3q6 0 8.5-5.2h10.5c-2.4 9-9.1 14.3-19.2 14.3C70.4 49.4 62 40.3 62 28S70.5 6.6 83.2 6.6c9.6 0 16.8 5.1 18.7 13.6Z"/>
+    <path transform="translate(2.2 0)" d="M103 32.3 119.5 7.5H130l-15.3 23.7H125V21l9-13.5v23.7h4.3v8.4H134v8.9h-9v-8.9h-22Z"/>
+    <use href="#letter" x="81.35"/>
+  </g>
+</svg>
